@@ -1,0 +1,638 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier New', monospace;
+  background: #000;
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.terminal-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 40px;
+}
+
+.terminal-window {
+  flex: 1;
+  background: #fff;
+  color: #000;
+  border: 3px solid #000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: margin-bottom 0.3s ease;
+}
+
+.output-area {
+  background: #000;
+  color: #0f0;
+  font-size: 14px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.output-area.has-content {
+  max-height: 96px;
+  border-top: 3px solid #000;
+}
+
+body.inverted .output-area {
+  background: #fff;
+  color: #0a0;
+  border-top-color: #fff;
+}
+
+.output-line {
+  padding: 4px 20px;
+  font-family: 'Courier New', monospace;
+}
+
+.title-bar {
+  background: #000;
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #000;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 18px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.title:hover {
+  opacity: 0.7;
+}
+
+.title-logo {
+  height: 20px;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+body.inverted .title-logo-dark {
+  display: none;
+}
+
+body.inverted .title-logo-light {
+  display: inline;
+}
+
+.title-logo-dark {
+  display: inline;
+}
+
+.title-logo-light {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+}
+
+.menu-toggle {
+  display: none;
+  background: #fff;
+  color: #000;
+  border: 2px solid #fff;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 14px;
+  flex-direction: column;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #000;
+}
+
+.menu-toggle:hover {
+  background: #000;
+  color: #fff;
+}
+
+.menu-toggle:hover span {
+  background: #fff;
+}
+
+body.inverted .menu-toggle {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+body.inverted .menu-toggle span {
+  background: #fff;
+}
+
+body.inverted .menu-toggle:hover {
+  background: #fff;
+  color: #000;
+}
+
+body.inverted .menu-toggle:hover span {
+  background: #000;
+}
+
+.controls.mobile-open {
+  display: flex;
+}
+
+.control-btn {
+  background: #fff;
+  color: #000;
+  border: 2px solid #fff;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+.control-btn:hover {
+  background: #000;
+  color: #fff;
+}
+
+.content-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.main-content.centered {
+  align-items: center;
+}
+
+.main-content.top-aligned {
+  align-items: flex-start;
+}
+
+.content-wrapper {
+  max-width: 800px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.page {
+  display: none;
+  width: 100%;
+}
+
+.page.active {
+  display: block;
+}
+
+#profile,
+#projects {
+  padding-top: 0;
+}
+
+#home {
+  text-align: center;
+}
+
+.home-logo {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 30px auto;
+  display: block;
+}
+
+body.inverted .home-logo-light {
+  display: none;
+}
+
+body.inverted .home-logo-dark {
+  display: block;
+}
+
+.home-logo-light {
+  display: block;
+}
+
+.home-logo-dark {
+  display: none;
+}
+
+h1 {
+  font-size: 48px;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+  border-bottom: 4px solid #000;
+  padding-bottom: 15px;
+}
+
+body.inverted h1 {
+  border-bottom-color: #fff;
+}
+
+h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.command-line {
+  background: #000;
+  color: #fff;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 3px solid #000;
+  font-size: 16px;
+}
+
+.prompt {
+  color: #fff;
+  font-weight: bold;
+}
+
+#command-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  outline: none;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 200px 3px 1fr;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.profile-separator {
+  width: 3px;
+  background: #000;
+}
+
+body.inverted .profile-separator {
+  background: #fff;
+}
+
+.photo-placeholder {
+  width: 200px;
+  height: 200px;
+  border: 3px solid #000;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.skills-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.skill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border: 2px solid #000;
+  background: #f5f5f5;
+}
+
+.skill-name {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.skill-level {
+  font-size: 14px;
+  padding: 5px 15px;
+  background: #000;
+  color: #fff;
+}
+
+.project-item {
+  border: 3px solid #000;
+  padding: 25px;
+  margin-bottom: 20px;
+  background: #f5f5f5;
+}
+
+.project-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.project-desc {
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.download-btn {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  padding: 10px 25px;
+  text-decoration: none;
+  border: 2px solid #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.download-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+.output-line {
+  margin: 5px 0;
+  color: #00ff00;
+}
+
+/* Command syntax highlighting */
+.cmd-keyword {
+  color: #666;
+  font-weight: bold;
+}
+
+.cmd-argument {
+  color: #999;
+  font-style: italic;
+}
+
+.autocomplete-hint {
+  color: #ccc;
+  pointer-events: none;
+}
+
+/* Inverted theme styles */
+body.inverted {
+  background: #fff;
+}
+
+body.inverted .terminal-container {
+  background: #fff;
+}
+
+body.inverted .terminal-window {
+  background: #000;
+  color: #fff;
+  border-color: #fff;
+}
+
+body.inverted .title-bar {
+  background: #fff;
+  color: #000;
+  border-bottom-color: #fff;
+}
+
+body.inverted .control-btn {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+body.inverted .control-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+body.inverted .command-line {
+  background: #fff;
+  color: #000;
+  border-top-color: #fff;
+}
+
+body.inverted #command-input {
+  color: #000;
+}
+
+body.inverted .prompt {
+  color: #000;
+}
+
+body.inverted .photo-placeholder {
+  border-color: #fff;
+  background: #1a1a1a;
+  color: #999;
+}
+
+body.inverted .skill-item {
+  border-color: #fff;
+  background: #0a0a0a;
+}
+
+body.inverted .skill-level {
+  background: #fff;
+  color: #000;
+}
+
+body.inverted .project-item {
+  border-color: #fff;
+  background: #0a0a0a;
+}
+
+body.inverted .download-btn {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+body.inverted .download-btn:hover {
+  background: #000;
+  color: #fff;
+}
+
+body.inverted .cmd-keyword {
+  color: #aaa;
+}
+
+body.inverted .cmd-argument {
+  color: #666;
+}
+
+body.inverted .autocomplete-hint {
+  color: #444;
+}
+
+@media (max-width: 768px) {
+  .terminal-container {
+    padding: 15px;
+  }
+
+  .terminal-window {
+    border-width: 2px;
+  }
+
+  .title-bar {
+    padding: 10px 15px;
+    border-bottom-width: 2px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .controls {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #000;
+    border: 2px solid #000;
+    flex-direction: column;
+    gap: 0;
+    z-index: 1000;
+    margin-top: 2px;
+  }
+
+  body.inverted .controls {
+    background: #fff;
+    border-color: #fff;
+  }
+
+  .controls.mobile-open {
+    display: flex;
+  }
+
+  .control-btn {
+    padding: 12px 20px;
+    font-size: 14px;
+    border: none;
+    border-bottom: 2px solid #fff;
+    text-align: left;
+    width: 150px;
+  }
+
+  body.inverted .control-btn {
+    border-bottom-color: #000;
+  }
+
+  .control-btn:last-child {
+    border-bottom: none;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .profile-separator {
+    display: none;
+  }
+
+  .photo-placeholder {
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  p {
+    font-size: 18px;
+  }
+
+  .main-content {
+    padding: 25px 20px;
+  }
+
+  .main-content.centered {
+    align-items: center;
+  }
+
+  .main-content.top-aligned {
+    align-items: flex-start;
+  }
+
+  #home {
+    text-align: left;
+  }
+
+  #home h1 {
+    font-size: 48px;
+  }
+
+  .home-logo {
+    max-width: 350px;
+  }
+
+  .skill-name,
+  .project-title {
+    font-size: 16px;
+  }
+
+  .skill-level,
+  .project-desc {
+    font-size: 15px;
+  }
+
+  .command-line {
+    padding: 12px 15px;
+    font-size: 16px;
+    border-top-width: 2px;
+  }
+
+  #command-input {
+    font-size: 16px;
+  }
+
+  .output-line {
+    font-size: 15px;
+    padding: 4px 15px;
+  }
+}

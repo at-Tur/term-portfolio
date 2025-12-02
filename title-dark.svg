@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="92mm"
+   height="21mm"
+   viewBox="0 0 92 21"
+   version="1.1"
+   id="svg1"
+   xml:space="preserve"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+     id="defs1"><filter
+       style="color-interpolation-filters:sRGB"
+       id="filter2"
+       x="0"
+       y="0"
+       width="1"
+       height="1"><feColorMatrix
+         type="hueRotate"
+         values="180"
+         result="color1"
+         id="feColorMatrix1" /><feColorMatrix
+         values="-1 0 0 0 1 0 -1 0 0 1 0 0 -1 0 1 -0.21 -0.72 -0.07 2 0 "
+         result="color2"
+         id="feColorMatrix2" /></filter></defs><g
+     id="layer1"><image
+       width="81"
+       height="18.48913"
+       preserveAspectRatio="none"
+       style="filter:url(#filter2);image-rendering:optimizeSpeed"
+       xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAAAVCAYAAADLuIn8AAAAyUlEQVR4nO2Z4QqAIAyEG/j+r1z9&#10;KSTm5mReCvf9irqcu9wEK+fNQWCUg0DpNlxE3utViuI7p9lzzIjHFQ6GhoMZNhxdzggQOXCFg6Hh&#10;YJqGe+VllVz9bq3X7lvjRfVRrBy/sXvi9cw3rYdnkD3mivsMWwqYNMNHWoL1vEefvUoz2kqt1fIb&#10;MlwbKGKepvfej8b0xh/JIZJjS1s0Ac+z5sEeDkae49k/dvRojN2qUJtv8YTWvWysj+7pd4EtBQwN&#10;ByP8xYaFKxzMBThAcmqseyi2AAAAAElFTkSuQmCC&#10;"
+       id="image1"
+       x="5.5"
+       y="1.255435" /></g></svg>

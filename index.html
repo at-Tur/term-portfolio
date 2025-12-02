@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Terminal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="terminal-container">
+    <div class="terminal-window">
+      <div class="title-bar">
+        <div class="title" onclick="navigate('home')">
+          <img src="logo-dark.svg" alt="Portfolio" class="title-logo title-logo-dark">
+          <img src="logo-light.svg" alt="Portfolio" class="title-logo title-logo-light">
+          PORTFOLIO
+        </div>
+        <div style="position: relative;">
+          <button class="menu-toggle" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="controls" id="mobile-menu">
+            <button class="control-btn" onclick="navigate('home'); closeMobileMenu()">HOME</button>
+            <button class="control-btn" onclick="navigate('profile'); closeMobileMenu()">PROFILE</button>
+            <button class="control-btn" onclick="navigate('projects'); closeMobileMenu()">PROJECTS</button>
+            <button class="control-btn" onclick="toggleTheme(); closeMobileMenu()">THEME</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="main-content centered" id="main-content-area">
+          <div class="content-wrapper">
+            <!-- HOME PAGE -->
+            <div id="home" class="page active">
+              <img src="title-light.svg" alt="Logo" class="home-logo home-logo-light">
+              <img src="title-dark.svg" alt="Logo" class="home-logo home-logo-dark">
+              <h1>VLADYSLAV BODNAR</h1>
+              <p><a href="https://instagram.com/abu_hurayrah_alukrani" target="_blank"
+                  style="color: inherit; text-decoration: none; cursor: pointer;">@abu_hurayrah_alukrani</a> | <a
+                  href="https://codeberg.org/at-Tur" target="_blank"
+                  style="color: inherit; text-decoration: underline; cursor: pointer;">at-Tur</a></p>
+              <p>Computer Science Undergraduate</p>
+              <p>Hobbyist Linguist</p>
+              <p>Calligrapher</p>
+            </div>
+
+            <!-- PROFILE PAGE -->
+            <div id="profile" class="page">
+              <h1>PROFILE</h1>
+              <div class="profile-grid">
+                <div class="photo-placeholder"
+                  style="background-image: url('pfp.jpg'); background-size: cover; background-position: center;">
+                </div>
+                <div class="profile-separator"></div>
+                <div>
+                  <p><strong>Name:</strong> Vladyslav Bodnar</p>
+                  <p><strong>Year of Birth:</strong> 2007</p>
+                  <p><strong>Status:</strong> Student, Unemployed</p>
+                  <p><strong>Student ID:</strong> bod0045</p>
+                </div>
+              </div>
+
+              <h2 style="margin-top: 40px;">EDUCATION</h2>
+              <div class="skills-section">
+                <div class="skill-item">
+                  <span class="skill-name">UL (Uzhhorod's Lyceum) No.3</span>
+                  <span class="skill-level">2014-2024</span>
+                </div>
+                <div class="skill-item">
+                  <span class="skill-name">VŠB-TUO - CS Bachelor's Course</span>
+                  <span class="skill-level">2024-NOW</span>
+                </div>
+              </div>
+
+              <h2 style="margin-top: 40px;">PROGRAMMING LANGUAGES</h2>
+              <div class="skills-section">
+                <div class="skill-item">
+                  <span class="skill-name">C & C++</span>
+                  <span class="skill-level">MID</span>
+                </div>
+                <div class="skill-item">
+                  <span class="skill-name">Go</span>
+                  <span class="skill-level">MID</span>
+                </div>
+                <div class="skill-item">
+                  <span class="skill-name">Java</span>
+                  <span class="skill-level">BEGINNER</span>
+                </div>
+                <div class="skill-item">
+                  <span class="skill-name">HTML + CSS</span>
+                  <span class="skill-level">MID</span>
+                </div>
+                <div class="skill-item">
+                  <span class="skill-name">JavaScript</span>
+                  <span class="skill-level">LATE BEGINNER</span>
+                </div>
+              </div>
+
+              <h2 style="margin-top: 40px;">SPOKEN LANGUAGES</h2>
+              <div class="skills-section">
+                <div class="skill-item">
+                  <span class="skill-name">Ukrainian</span>
+                  <span class="skill-level">NATIVE</span>
+                </div>
+                <div class="skill-item">
+                  <span class="skill-name">Russian</span>
+                  <span class="skill-level">NATIVE</span>
+                </div>
+                <div class="skill-item">
+                  <span class="skill-name">English</span>
+                  <span class="skill-level">C1</span>
+                </div>
+                <div class="skill-item">
+                  <span class="skill-name">Czech</span>
+                  <span class="skill-level">B1</span>
+                </div>
+                <div class="skill-item">
+                  <span class="skill-name">Arabic</span>
+                  <span class="skill-level">A2</span>
+                </div>
+              </div>
+
+              <h2 style="margin-top: 40px;">ARTISTIC SKILLS</h2>
+              <div class="skills-section">
+                <div class="skill-item">
+                  <span class="skill-name">Arabic Calligraphy (Square Kufi)</span>
+                  <span class="skill-level"><a href="https://instagram.com/abu_hurayrah_alukrani" target="_blank"
+                      style="color: inherit; text-decoration: none;">@abu_hurayrah_alukrani</a></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECTS PAGE -->
+            <div id="projects" class="page">
+              <h1>PROJECTS</h1>
+
+              <div class="project-item">
+                <div class="project-title">UPR - TGA CLI Photoshop</div>
+                <div class="project-desc">
+                  Command-line image processing tool for TGA files. Supports basic operations like rotation, filtering,
+                  and color adjustments.
+                </div>
+                <a href="https://codeberg.org/at-Tur/upr-project" target="_blank" class="download-btn">[VIEW SOURCE]</a>
+              </div>
+
+              <div class="project-item">
+                <div class="project-title">Terminal Portfolio</div>
+                <div class="project-desc">
+                  This website - a terminal-style portfolio built with HTML, CSS, and vanilla JavaScript. Features
+                  command-line interface and responsive design.
+                </div>
+                <a href="https://codeberg.org/at-Tur/term-portfolio" target="_blank" class="download-btn">[VIEW
+                  SOURCE]</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="output-area" class="output-area"></div>
+
+      <div class="command-line">
+        <span class="prompt">></span>
+        <div style="flex: 1; position: relative;">
+          <input type="text" id="command-input" placeholder="Type a command..." autocomplete="off"
+            style="width: 100%; position: relative; z-index: 2; background: transparent;">
+          <div id="autocomplete-hint"
+            style="position: absolute; left: 0; top: 0; pointer-events: none; font-family: 'Courier New', monospace; font-size: 16px; padding: 15px 0; color: #666;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
