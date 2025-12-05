@@ -4,6 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Vladyslav Bodnar — terminal-style portfolio highlighting profile, projects, and skills with keyboard navigation.">
+  <meta property="og:title" content="Vladyslav Bodnar | Terminal Portfolio">
+  <meta property="og:description"
+    content="Explore Vladyslav Bodnar’s profile, projects, and skills in a terminal-inspired interface with keyboard-friendly navigation.">
+  <meta name="color-scheme" content="dark light">
   <title>Portfolio Terminal</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -12,38 +18,38 @@
   <div class="terminal-container">
     <div class="terminal-window">
       <div class="title-bar">
-        <div class="title" onclick="navigate('home')">
-          <img src="logo-dark.svg" alt="Portfolio" class="title-logo title-logo-dark">
-          <img src="logo-light.svg" alt="Portfolio" class="title-logo title-logo-light">
+        <button class="title" onclick="navigate('home')" aria-label="Go to home">
+          <img src="assets/logo-dark.svg" alt="Portfolio" class="title-logo title-logo-dark">
+          <img src="assets/logo-light.svg" alt="Portfolio" class="title-logo title-logo-light">
           PORTFOLIO
-        </div>
-        <div style="position: relative;">
-          <button class="menu-toggle" onclick="toggleMobileMenu()">
+        </button>
+        <div class="menu-wrapper">
+          <button class="menu-toggle" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu">
             <span></span>
             <span></span>
             <span></span>
           </button>
-          <div class="controls" id="mobile-menu">
+          <nav class="controls" id="mobile-menu" aria-label="Primary">
             <button class="control-btn" onclick="navigate('home'); closeMobileMenu()">HOME</button>
             <button class="control-btn" onclick="navigate('profile'); closeMobileMenu()">PROFILE</button>
             <button class="control-btn" onclick="navigate('projects'); closeMobileMenu()">PROJECTS</button>
-            <button class="control-btn" onclick="toggleTheme(); closeMobileMenu()">THEME</button>
-          </div>
+            <button class="control-btn" id="theme-btn" aria-pressed="false"
+              onclick="toggleTheme(); closeMobileMenu()">THEME</button>
+          </nav>
         </div>
       </div>
 
-      <div class="content-area">
+      <main class="content-area" role="main">
         <div class="main-content centered" id="main-content-area">
           <div class="content-wrapper">
             <!-- HOME PAGE -->
             <div id="home" class="page active">
-              <img src="title-light.svg" alt="Logo" class="home-logo home-logo-light">
-              <img src="title-dark.svg" alt="Logo" class="home-logo home-logo-dark">
+              <img src="assets/title-light.svg" alt="Logo" class="home-logo home-logo-light">
+              <img src="assets/title-dark.svg" alt="Logo" class="home-logo home-logo-dark">
               <h1>VLADYSLAV BODNAR</h1>
-              <p><a href="https://instagram.com/abu_hurayrah_alukrani" target="_blank"
-                  style="color: inherit; text-decoration: none; cursor: pointer;">@abu_hurayrah_alukrani</a> | <a
-                  href="https://codeberg.org/at-Tur" target="_blank"
-                  style="color: inherit; text-decoration: underline; cursor: pointer;">at-Tur</a></p>
+              <p><a class="inline-link" href="https://instagram.com/abu_hurayrah_alukrani"
+                  target="_blank">@abu_hurayrah_alukrani</a> | <a class="inline-link underline"
+                  href="https://codeberg.org/at-Tur" target="_blank">at-Tur</a></p>
               <p>Computer Science Undergraduate</p>
               <p>Hobbyist Linguist</p>
               <p>Calligrapher</p>
@@ -53,8 +59,7 @@
             <div id="profile" class="page">
               <h1>PROFILE</h1>
               <div class="profile-grid">
-                <div class="photo-placeholder"
-                  style="background-image: url('pfp.jpg'); background-size: cover; background-position: center;">
+                <div class="photo-placeholder profile-photo">
                 </div>
                 <div class="profile-separator"></div>
                 <div>
@@ -65,7 +70,7 @@
                 </div>
               </div>
 
-              <h2 style="margin-top: 40px;">EDUCATION</h2>
+              <h2 class="section-heading">EDUCATION</h2>
               <div class="skills-section">
                 <div class="skill-item">
                   <span class="skill-name">UL (Uzhhorod's Lyceum) No.3</span>
@@ -77,7 +82,7 @@
                 </div>
               </div>
 
-              <h2 style="margin-top: 40px;">PROGRAMMING LANGUAGES</h2>
+              <h2 class="section-heading">PROGRAMMING LANGUAGES</h2>
               <div class="skills-section">
                 <div class="skill-item">
                   <span class="skill-name">C & C++</span>
@@ -101,7 +106,7 @@
                 </div>
               </div>
 
-              <h2 style="margin-top: 40px;">SPOKEN LANGUAGES</h2>
+              <h2 class="section-heading">SPOKEN LANGUAGES</h2>
               <div class="skills-section">
                 <div class="skill-item">
                   <span class="skill-name">Ukrainian</span>
@@ -125,12 +130,12 @@
                 </div>
               </div>
 
-              <h2 style="margin-top: 40px;">ARTISTIC SKILLS</h2>
+              <h2 class="section-heading">ARTISTIC SKILLS</h2>
               <div class="skills-section">
                 <div class="skill-item">
                   <span class="skill-name">Arabic Calligraphy (Square Kufi)</span>
-                  <span class="skill-level"><a href="https://instagram.com/abu_hurayrah_alukrani" target="_blank"
-                      style="color: inherit; text-decoration: none;">@abu_hurayrah_alukrani</a></span>
+                  <span class="skill-level"><a class="inline-link" href="https://instagram.com/abu_hurayrah_alukrani"
+                      target="_blank">@abu_hurayrah_alukrani</a></span>
                 </div>
               </div>
             </div>
@@ -154,24 +159,21 @@
                   This website - a terminal-style portfolio built with HTML, CSS, and vanilla JavaScript. Features
                   command-line interface and responsive design.
                 </div>
-                <a href="https://codeberg.org/at-Tur/term-portfolio" target="_blank" class="download-btn">[VIEW
+                <a href="https://homel.vsb.cz/~bod0045/bod0045.zip" target="_blank" class="download-btn">[DOWNLOAD
                   SOURCE]</a>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       <div id="output-area" class="output-area"></div>
 
       <div class="command-line">
         <span class="prompt">></span>
-        <div style="flex: 1; position: relative;">
-          <input type="text" id="command-input" placeholder="Type a command..." autocomplete="off"
-            style="width: 100%; position: relative; z-index: 2; background: transparent;">
-          <div id="autocomplete-hint"
-            style="position: absolute; left: 0; top: 0; pointer-events: none; font-family: 'Courier New', monospace; font-size: 16px; padding: 15px 0; color: #666;">
-          </div>
+        <div class="command-input-wrapper">
+          <input type="text" id="command-input" placeholder="Type a command..." autocomplete="off">
+          <div id="autocomplete-hint" class="autocomplete-hint"></div>
         </div>
       </div>
     </div>

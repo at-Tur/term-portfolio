@@ -2,9 +2,20 @@ const pages = ['home', 'profile', 'projects'];
 let commandHistory = [];
 let historyIndex = -1;
 let outputLines = [];
-const MAX_OUTPUT_LINES = 4;
+const MAX_OUTPUT_LINES = 8;
+const THEME_STORAGE_KEY = 'portfolio-theme';
 
 const commands = ['home', 'profile', 'projects', 'help', 'clear', 'theme'];
+
+function escapeHtml(text) {
+    return text.replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[char]));
+}
 
 function navigate(page, fromCLI = false) {
     pages.forEach(p => {
@@ -26,7 +37,7 @@ function navigate(page, fromCLI = false) {
 }
 
 function addOutput(text) {
-    outputLines.push(text);
+    outputLines.push(String(text));
     if (outputLines.length > MAX_OUTPUT_LINES) {
         outputLines.shift();
     }
@@ -36,22 +47,41 @@ function addOutput(text) {
 function updateOutputDisplay() {
     const outputArea = document.getElementById('output-area');
     if (outputLines.length > 0) {
-        outputArea.innerHTML = outputLines.map(line => 
-            `<div class="output-line">${line}</div>`
-        ).join('');
+        outputArea.innerHTML = outputLines.map(line => {
+            const safeLine = escapeHtml(line).replace(/\n/g, '<br>');
+            return `<div class="output-line">${safeLine}</div>`;
+        }).join('');
         outputArea.classList.add('has-content');
+        outputArea.scrollTop = outputArea.scrollHeight;
     } else {
         outputArea.innerHTML = '';
         outputArea.classList.remove('has-content');
     }
 }
 
-function toggleTheme(fromCLI = false) {
-    document.body.classList.toggle('inverted');
-    const isInverted = document.body.classList.contains('inverted');
-    if (fromCLI) {
-        addOutput(`> Theme: ${isInverted ? 'INVERTED' : 'NORMAL'}`);
+function applyTheme(shouldInvert, fromCLI = false) {
+    document.body.classList.toggle('inverted', shouldInvert);
+    document.documentElement.style.setProperty('color-scheme', shouldInvert ? 'light' : 'dark');
+
+    const themeButton = document.getElementById('theme-btn');
+    if (themeButton) {
+        themeButton.setAttribute('aria-pressed', shouldInvert ? 'true' : 'false');
     }
+
+    if (fromCLI) {
+        addOutput(`> Theme: ${shouldInvert ? 'INVERTED' : 'NORMAL'}`);
+    }
+
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, shouldInvert ? 'inverted' : 'normal');
+    } catch (err) {
+        // Ignore storage issues (private mode)
+    }
+}
+
+function toggleTheme(fromCLI = false) {
+    const shouldInvert = !document.body.classList.contains('inverted');
+    applyTheme(shouldInvert, fromCLI);
 }
 
 function getAutocomplete(input) {
@@ -106,10 +136,10 @@ NAVIGATION COMMANDS:
   home      - Return to main portfolio page
   profile   - View resume and skills
   projects  - Browse project showcase
-  h         - Go to home (vim-style)
-  j         - Go to profile (vim-style)
-  k         - Go to projects (vim-style)
-  l         - Navigate to next page (vim-style)
+  h         - Go to home
+  j         - Go to profile
+  k         - Go to projects
+  l         - Navigate to next page
 
 SYSTEM COMMANDS:
   theme     - Toggle color scheme (normal/inverted)
@@ -124,8 +154,7 @@ TIPS:
   • Use vim-style hjkl navigation
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
-            alert(helpText);
-            addOutput('> Help displayed');
+            addOutput(helpText);
             break;
         case 'clear':
             document.getElementById('command-input').value = '';
@@ -138,6 +167,17 @@ TIPS:
             addOutput('> Type "help" for available commands');
     }
 }
+
+let savedTheme = null;
+try {
+    savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+} catch (err) {
+    savedTheme = null;
+}
+
+const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+const initialInverted = savedTheme ? savedTheme === 'inverted' : prefersLight;
+applyTheme(initialInverted);
 
 const commandInput = document.getElementById('command-input');
 
@@ -180,8 +220,8 @@ commandInput.addEventListener('keydown', (e) => {
 
 // Global keyboard shortcuts
 document.addEventListener('keydown', (e) => {
-    // Only trigger if not in input field
-    if (e.target.id === 'command-input') return;
+    const activeElement = document.activeElement;
+    if (activeElement && activeElement !== document.body) return;
     
     switch(e.key.toLowerCase()) {
         case 'h':
@@ -204,19 +244,30 @@ document.addEventListener('keydown', (e) => {
 // Mobile menu functions
 function toggleMobileMenu() {
     const menu = document.getElementById('mobile-menu');
-    menu.classList.toggle('mobile-open');
+    const toggle = document.querySelector('.menu-toggle');
+    if (!menu || !toggle) return;
+
+    const isOpen = menu.classList.toggle('mobile-open');
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 }
 
 function closeMobileMenu() {
     const menu = document.getElementById('mobile-menu');
+    const toggle = document.querySelector('.menu-toggle');
+    if (!menu || !toggle) return;
+
     menu.classList.remove('mobile-open');
+    toggle.setAttribute('aria-expanded', 'false');
 }
 
 // Close menu when clicking outside
 document.addEventListener('click', (e) => {
     const menu = document.getElementById('mobile-menu');
     const toggle = document.querySelector('.menu-toggle');
+    if (!menu || !toggle) return;
+
     if (!menu.contains(e.target) && !toggle.contains(e.target)) {
         menu.classList.remove('mobile-open');
+        toggle.setAttribute('aria-expanded', 'false');
     }
 });
